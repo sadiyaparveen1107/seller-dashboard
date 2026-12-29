@@ -1,16 +1,26 @@
-# React + Vite
+# Seller Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the seller-side dashboard of an e-commerce platform I'm working on with Arshad Ali.
 
-Currently, two official plugins are available:
+The idea behind the platform is to make it easier for customers to discover and purchase products directly from sellers and wholesalers. This part of the project focuses on the seller's side, where they can manage their product listings and keep track of their store.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### What's included
 
-## React Compiler
+- **Seller Dashboard** – An overview of the seller's store.
+- **My Products** – A section to view and manage listed products.
+- **Product Listing** – Interface for adding and displaying products.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Tech Stack
 
-## Expanding the ESLint configuration
+- React.js
+- JavaScript
+- HTML
+- CSS
+- Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Current Progress
+
+Currently working on the frontend of the seller portal, starting with the UI and product management sections.
+
+More features will be added as the project develops.
+
