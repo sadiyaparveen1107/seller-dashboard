@@ -1,44 +1,18 @@
-import { useState } from "react";
-
-import HomePage from "./pages/HomePage.jsx";
-import BusinessRegistration from "./pages/BusinessRegistration.jsx";
-import ProductDemo from "./pages/ProductDemo.jsx";
-
-function App() {
-  const [currentPage, setCurrentPage] = useState("home");
-  const [sellerPhone, setSellerPhone] = useState("");
-  const [businessDetails, setBusinessDetails] = useState(null);
-
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import BusinessRegistration from "./pages/BusinessRegistration";
+import ProductDemo from "./pages/ProductDemo";
+ 
+export default function App() {
   return (
-    <>
-      {currentPage === "home" && (
-        <HomePage
-          onRegisterClick={(phone) => {
-            setSellerPhone(phone);
-            setCurrentPage("register");
-          }}
-        />
-      )}
-
-      {currentPage === "register" && (
-        <BusinessRegistration
-          initialPhone={sellerPhone}
-          onBackHome={() => setCurrentPage("home")}
-          onContinue={(details) => {
-            setBusinessDetails(details);
-            setCurrentPage("product");
-          }}
-        />
-      )}
-
-      {currentPage === "product" && (
-        <ProductDemo
-          businessDetails={businessDetails}
-          onBack={() => setCurrentPage("register")}
-        />
-      )}
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/business-registration" element={<BusinessRegistration />} />
+        <Route path="/product-demo" element={<ProductDemo />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
+ 
 
-export default App;

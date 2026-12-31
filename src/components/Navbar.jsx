@@ -1,38 +1,64 @@
+import { useNavigate } from "react-router-dom";
 
-import React from "react";
-import "./Navbar.css";
+const img = (id) =>
+  `https://storage.googleapis.com/tagjs-prod.appspot.com/v1/tRZyPx9aMt/${id}_expires_30_days.png`;
 
-export default function Navbar({ onSignInClick }) {
+const links = [
+  ["Home", "home"],
+  ["How It Works", "how-it-works"],
+  ["Benefits", "benefits"],
+  ["Help", "help"],
+];
+
+const scrollTo = (id) =>
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+// Pass `step` to show "Step 2 of 2" in place of the Sign In button.
+export default function Navbar({ onSignIn, step }) {
+  const navigate = useNavigate();
+
+  const handleLink = (id) => {
+    if (document.getElementById(id)) return scrollTo(id);
+    navigate("/");
+    setTimeout(() => scrollTo(id), 100); // wait for HomePage to appear
+  };
+
   return (
-    <nav className="main-navbar">
+    <nav className="flex flex-wrap justify-between items-center gap-x-6 gap-y-3 self-stretch bg-[#1E2B7B] py-4 px-4 md:px-8">
+      <div className="flex shrink-0 items-center gap-3">
+        <img src={img("s3bkxfal")} alt="" className="w-9 h-9 rounded-lg" />
+        <span className="text-white text-xl font-bold">Wholesaler</span>
+        <span className="text-[#DFE0FF] text-xs">Seller Portal</span>
+      </div>
 
-      <div className="navbar-brand">
-        <img
-          src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/MYqvlk5wnr/jnb1aald_expires_30_days.png"
-          alt="Wholesaler logo"
-        />
+      <div className="flex flex-wrap items-center gap-5 md:gap-10">
+        {links.map(([label, id]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => handleLink(id)}
+            className="text-white text-[15px] font-bold whitespace-nowrap cursor-pointer"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
-        <div className="brand-text">
-          <span className="brand-name">Wholesaler</span>
-          <span className="brand-subtitle">Seller Portal</span>
+      {step ? (
+        <div className="flex shrink-0 items-center gap-1.5">
+          <img src={img("d4v0aptm")} alt="" className="w-4 h-4" />
+          <span className="text-[#DFE0FF] text-[13px]">{step}</span>
         </div>
-      </div>
-
-      <div className="navbar-links">
-        <a href="#home">Home</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#benefits">Benefits</a>
-        <a href="#help">Help</a>
-      </div>
-
-      <button
-        className="navbar-signin"
-        onClick={onSignInClick}
-      >
-        <span>♙</span>
-        Sign In
-      </button>
-
+      ) : (
+        <button
+          type="button"
+          onClick={onSignIn}
+          className="flex shrink-0 items-center gap-2 py-2 px-5 rounded-lg border border-[#FFFFFF4D] cursor-pointer"
+        >
+          <img src={img("r0igcc0z")} alt="" className="w-4 h-4" />
+          <span className="text-white text-[15px] font-bold">Sign In</span>
+        </button>
+      )}
     </nav>
   );
 }
